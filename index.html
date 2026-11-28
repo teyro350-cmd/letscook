@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0a">
+<meta name="description" content="A cinematic task tracker. Stop talking. Start cooking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>LET'S COOK — Stop talking. Start cooking.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080a0a;--panel:#101414;--card:#141a18;--green:#39ff88;--green2:#19c76b;--text:#f3f7f4;--muted:#89938d;--line:rgba(255,255,255,.075);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 75% 5%,rgba(31,180,95,.11),transparent 38%),radial-gradient(ellipse at 5% 65%,rgba(20,100,65,.08),transparent 38%);z-index:-1}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:18px 24px 70px}
+.credit{color:var(--green);font-weight:900;font-size:12px;letter-spacing:.035em;margin:0 0 13px;text-shadow:0 0 16px #39ff8830}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0 22px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:900;letter-spacing:.12em;font-size:14px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--green);color:#07110b;display:grid;place-items:center;font-size:17px;box-shadow:0 0 25px #39ff8833}
+.topright{display:flex;align-items:center;gap:16px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em}
+.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#ffffff05;color:var(--text);font-size:17px}
+.hero{padding:54px 0 28px;animation:rise .7s ease both}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.16em;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(38px,7vw,70px);line-height:1.02;letter-spacing:-.065em;margin:17px 0 12px;font-weight:900}h1 span{color:var(--green)}.subtitle{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:16px}
+.panel{background:linear-gradient(145deg,#141a18ed,#0f1312ed);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 15px 50px #0002}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.label{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:var(--muted)}.count{font:12px 'DM Mono',monospace;color:var(--green)}
+.progress-track{height:7px;background:#ffffff0d;border-radius:10px;overflow:hidden;margin:16px 0 10px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#19c76b,#65ffa3);border-radius:10px;box-shadow:0 0 15px #39ff8866;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.progress-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.stat{background:#ffffff04;border:1px solid var(--line);border-radius:13px;padding:13px}.stat strong{display:block;font-size:23px;letter-spacing:-.05em}.stat span{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em}
+.streak{display:flex;flex-direction:column;justify-content:space-between;min-height:100%;background:radial-gradient(circle at 100% 0%,#39ff8818,transparent 55%),#111715}.streaknum{font-size:43px;font-weight:900;letter-spacing:-.06em;color:var(--green);margin:17px 0 3px}.streak small{color:var(--muted);font-size:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 14px}.section-head h2{font-size:17px;letter-spacing:-.04em;margin:0}.mono{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em}
+.addrow{display:flex;gap:9px;margin-bottom:15px}.addrow input{min-width:0;flex:1;background:#111615;border:1px solid var(--line);outline:none;border-radius:13px;padding:16px;color:var(--text);font-size:14px;transition:border .2s,box-shadow .2s}.addrow input:focus{border-color:#39ff8866;box-shadow:0 0 0 3px #39ff8810}.addrow input::placeholder{color:#66716a}.addbtn{width:53px;border:0;border-radius:13px;background:var(--green);color:#07110b;font-size:25px;font-weight:500;transition:transform .2s,filter .2s}.addbtn:hover{filter:brightness(1.08);transform:translateY(-2px)}.addbtn:active{transform:scale(.95)}
+.filters{display:flex;gap:7px;margin-bottom:12px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:8px 12px;font:10px 'DM Mono',monospace;letter-spacing:.06em}.filter.active{color:var(--green);background:#39ff8810;border-color:#39ff8840}
+.tasklist{display:flex;flex-direction:column;gap:8px}.task{display:flex;align-items:center;gap:12px;padding:14px 14px;background:#111615;border:1px solid var(--line);border-radius:13px;animation:rise .3s ease both;transition:border .2s,background .2s,transform .2s}.task:hover{border-color:#39ff8830;background:#141b18}.check{width:21px;height:21px;flex:0 0 21px;border:1.5px solid #657169;border-radius:7px;background:transparent;color:#07110b;display:grid;place-items:center;padding:0;transition:.25s}.task.done .check{background:var(--green);border-color:var(--green);box-shadow:0 0 16px #39ff8844}.check svg{width:13px;height:13px}.taskname{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.task.done .taskname{color:#78837b;text-decoration:line-through;text-decoration-color:#39ff8877}.tasktime{font:9px 'DM Mono',monospace;color:#647067}.taskactions{display:flex;gap:4px;opacity:.5}.task:hover .taskactions{opacity:1}.taskactions button{border:0;background:transparent;color:#9aa49d;padding:5px;font-size:14px}.taskactions button:hover{color:var(--green)}.empty{padding:35px 15px;text-align:center;border:1px dashed #ffffff18;border-radius:14px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:6px}.empty span{font-size:12px}
+.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px}.achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.achievement{border:1px solid var(--line);border-radius:12px;padding:11px 8px;background:#ffffff03;opacity:.43;text-align:center}.achievement.unlocked{opacity:1;border-color:#39ff8840;background:#39ff8808}.achievement .aicon{font-size:19px}.achievement b{display:block;font-size:9px;margin-top:5px;letter-spacing:.04em}.achievement small{font-size:9px;color:var(--muted)}
+.reward{position:fixed;inset:0;display:none;place-items:center;z-index:10;background:#030705b8;backdrop-filter:blur(8px);padding:25px}.reward.show{display:grid;animation:fade .2s ease}.rewardbox{text-align:center;max-width:700px;position:relative;animation:pop .48s cubic-bezier(.16,1,.3,1) both}.rewardtag{font:11px 'DM Mono',monospace;letter-spacing:.2em;color:#b5c2b9;margin-bottom:17px}.rewardtext{font-size:clamp(38px,8vw,78px);font-weight:900;line-height:.98;letter-spacing:-.065em;color:var(--green);text-shadow:0 0 35px #39ff8840}.reward.legendary .rewardtext{text-shadow:0 0 25px #39ff8888,0 0 75px #39ff8844}.rewardsub{color:#a2aea6;font:10px 'DM Mono',monospace;letter-spacing:.14em;margin-top:20px}.rewardhint{margin-top:35px;color:#77827b;font-size:11px}
+.toast{position:fixed;right:22px;bottom:22px;background:#17211b;border:1px solid #39ff8844;color:var(--text);padding:13px 17px;border-radius:12px;font-size:12px;box-shadow:0 10px 35px #0008;transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s;z-index:20}.toast.show{transform:translateY(0);opacity:1}
+.modal{position:fixed;inset:0;background:#000a;backdrop-filter:blur(7px);display:none;place-items:center;padding:20px;z-index:30}.modal.show{display:grid}.modalbox{width:min(420px,100%);background:#111715;border:1px solid var(--line);border-radius:18px;padding:23px}.modalbox h3{margin:0 0 18px}.settingrow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.settingrow:last-of-type{border:0}.settingrow small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.switch{accent-color:var(--green);width:18px;height:18px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.secondarybtn,.dangerbtn{padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--text);font-size:11px}.dangerbtn{color:#ff7777;border-color:#ff777733}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}.particle{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:particle .8s ease-out forwards}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{0%{opacity:0;transform:scale(.78) translateY(15px)}70%{transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}@keyframes particle{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(max-width:720px){.app{padding:20px 16px 45px}.hero{padding:43px 0 24px}.grid{grid-template-columns:1fr}.streak{min-height:145px}.bottomgrid{grid-template-columns:1fr}.tasktime{display:none}.taskactions{opacity:.8}.topright .date{display:none}.panel{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</head>
+<body>
+<div class="app">
+  <div class="credit">Developed by Ishmam Talukdar</div>
+  <header class="top">
+    <div class="brand"><div class="brand-mark">↗</div><span>LET'S COOK</span></div>
+    <div class="topright"><span class="date" id="today"></span><span id="topProgress">0 / 0 DONE</span><button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> YOUR DAILY CONTROL ROOM</div>
+    <h1>What's the move<br><span>today?</span></h1>
+    <div class="subtitle">Every task completed is another W.</div>
+  </section>
+  <section class="grid">
+    <div class="panel">
+      <div class="progress-head"><span class="label">TODAY'S PROGRESS</span><span class="count" id="progressCount">0 / 0 COMPLETED</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-foot"><span id="progressPercent">0% complete</span><span id="remaining">Nothing pending</span></div>
+      <div class="stats">
+        <div class="stat"><strong id="totalStat">0</strong><span>TOTAL TASKS</span></div>
+        <div class="stat"><strong id="doneStat">0</strong><span>COMPLETED</span></div>
+        <div class="stat"><strong id="leftStat">0</strong><span>REMAINING</span></div>
+      </div>
+    </div>
+    <div class="panel streak">
+      <div><div class="label">CONSISTENCY LOOKS GOOD ON YOU</div><div class="streaknum"><span id="streakNum">0</span> <span style="font-size:18px">DAYS</span></div><small>Current cooking streak</small></div>
+      <div class="mono" style="margin-top:15px">LONGEST STREAK · <span id="longestStreak">0</span> DAYS</div>
+    </div>
+  </section>
+  <div class="section-head"><h2>Today's missions</h2><span class="mono" id="taskTotal">0 TASKS</span></div>
+  <form class="addrow" id="taskForm"><input id="taskInput" maxlength="140" autocomplete="off" placeholder="What's the mission?" aria-label="New task"><button class="addbtn" type="submit" aria-label="Add task">+</button></form>
+  <div class="filters" role="tablist"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="active">ACTIVE</button><button class="filter" data-filter="completed">COMPLETED</button></div>
+  <div class="tasklist" id="taskList"></div>
+  <section class="bottomgrid">
+    <div class="panel"><div class="label">YOUR NUMBERS</div><div style="font-size:18px;font-weight:800;margin-top:8px">Progress, not perfection.</div><p style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:0">Every checked task is proof you showed up. Keep stacking those wins.</p></div>
+    <div class="panel"><div class="label">ACHIEVEMENT ROOM</div><div style="font-size:18px;font-weight:800;margin-top:8px">Earn your stripes.</div><div class="achievements" id="achievements"></div></div>
+  </section>
+</div>
+<div class="reward" id="reward"><div class="rewardbox" id="rewardBox"><div class="rewardtag" id="rewardTag">TASK COMPLETED</div><div class="rewardtext" id="rewardText">BRO, YOU COOKED HARD.</div><div class="rewardsub" id="rewardSub">ANOTHER W IN THE BOOKS</div><div class="rewardhint">TAP ANYWHERE TO KEEP GOING</div></div></div>
+<div class="particles" id="particles"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="settingsModal"><div class="modalbox"><h3>Settings</h3>
+  <div class="settingrow"><div>Sound effects<small>Subtle completion sounds</small></div><input class="switch" type="checkbox" id="soundToggle"></div>
+  <div class="settingrow"><div>Reduced animations<small>Keep motion extra subtle</small></div><input class="switch" type="checkbox" id="motionToggle"></div>
+  <div class="settingrow"><div>Clear completed tasks<small>Remove finished missions</small></div><button class="dangerbtn" id="clearDone">Clear</button></div>
+  <div class="settingrow"><div>Reset everything<small>Delete all tasks and progress</small></div><button class="dangerbtn" id="resetAll">Reset</button></div>
+  <div class="modalactions"><button class="secondarybtn" id="closeSettings">Done</button></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const phrases={
+casual:["BRO, YOU COOKED HARD.","THAT'S A BIG W.","YOU ACTUALLY DID THAT.","NAH, YOU'RE ON FIRE.","LET'S GOOOO!","ANOTHER ONE IN THE BAG.","BRO IS LOCKED IN.","YOU'RE DIFFERENT.","ABSOLUTE CINEMA.","THAT'S HOW IT'S DONE.","WE LOVE TO SEE IT.","YOU'RE MOVING DIFFERENT.","NO WAY YOU JUST DID THAT.","KEEP THAT SAME ENERGY.","YOU'RE COOKING FR.","BRO, YOU MADE IT.","THAT'S WHAT I'M TALKING ABOUT.","YOU DIDN'T COME TO PLAY.","YOU'RE IN YOUR BAG.","WE'RE SO BACK.","COOKED AND SERVED.","THAT WAS PERSONAL.","YOU'RE ON A ROLL.","NO MISSES TODAY.","YOU GOT THAT DONE. RESPECT.","THE MOMENTUM IS REAL.","BIG W ENERGY.","CLEAN WORK, BRO.","THAT'S A CERTIFIED W.","YOU JUST SNAPPED."],
+gaming:["ACHIEVEMENT UNLOCKED.","QUEST COMPLETE.","XP EARNED.","LEVEL UP.","MISSION ACCOMPLISHED.","NEW HIGH SCORE.","BOSS MOVE.","CHECKPOINT REACHED.","SIDE QUEST? HANDLED.","PERFECT EXECUTION.","COMBO STREAK CONTINUES.","PLAYER ONE IS COOKING.","OBJECTIVE CLEARED.","ANOTHER LEVEL DOWN.","LEGENDARY LOOT: DISCIPLINE."],
+funny:["WHO LET YOU COOK LIKE THAT?","THE CHEF IS IN THE BUILDING.","SOMEONE CALL THE KITCHEN.","TASK GOT DELETED FROM REALITY.","NOT EVEN CLOSE. TOO EASY.","THE TO-DO LIST IS SCARED.","YOUR FUTURE SELF SAYS THANKS.","CLOCKED IN AND CLOCKED OUT.","TASK? WHAT TASK?","THAT TASK NEVER STOOD A CHANCE.","MICHELIN-STAR EXECUTION.","THE KITCHEN IS CLOSED. YOU WON."],
+motivation:["ONE STEP CLOSER.","THE DISCIPLINE IS SHOWING.","YOU'RE BUILDING SOMETHING.","SHOWING UP IS THE WIN.","SMALL WINS STACK UP.","YOU KEPT YOUR WORD.","PROGRESS LOOKS GOOD ON YOU.","THAT'S HOW MOMENTUM STARTS.","KEEP THE PROMISE TO YOURSELF.","YOU MADE TODAY COUNT.","CONSISTENCY OVER EVERYTHING.","THE WORK IS SPEAKING.","YOU'RE GETTING IT DONE.","STAY ON THAT PATH.","FUTURE YOU IS PROUD."],
+short:["DONE. CLEAN.","BIG W.","COOKED.","LOCKED IN.","TOO EASY.","NICE WORK.","CLEAN SWEEP.","THAT'S IT.","ON POINT.","WELL PLAYED.","ANOTHER W.","SOLID MOVE.","RESPECT.","LET'S COOK.","BEAUTIFUL."],
+legendary:["YOU'RE HIM.","THIS IS PEAK PERFORMANCE.","THE MAIN CHARACTER HAS ARRIVED.","BUILT DIFFERENT.","LEGENDARY BEHAVIOR.","YOU JUST ENTERED GOD MODE.","THEY'RE NOT READY FOR YOU.","UNSTOPPABLE ENERGY.","ABSOLUTE MASTERCLASS.","THE STARS ALIGNED FOR THIS W."]
+};
+let state={tasks:[],history:[],unlocked:[],settings:{sound:false,reduced:false},lastPhrase:""};
+try{const saved=JSON.parse(localStorage.getItem("letsCook_v1")||"null");if(saved)state={...state,...saved,settings:{...state.settings,...(saved.settings||{})}}}catch(e){}
+let filter="all",rewardTimer;
+const save=()=>localStorage.setItem("letsCook_v1",JSON.stringify(state));
+const dateText=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date());
+$("today").textContent=dateText.toUpperCase();
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function streakData(){const days=[...new Set(state.history)].sort();if(!days.length)return{current:0,longest:0};let longest=1,run=1;for(let i=1;i<days.length;i++){const diff=(new Date(days[i]+"T12:00:00")-new Date(days[i-1]+"T12:00:00"))/86400000;run=diff===1?run+1:1;longest=Math.max(longest,run)}let current=0;const today=todayKey(),yesterday=new Date(Date.now()-86400000);const y=`${yesterday.getFullYear()}-${String(yesterday.getMonth()+1).padStart(2,'0')}-${String(yesterday.getDate()).padStart(2,'0')}`;if(days.includes(today)||days.includes(y)){let cursor=days.includes(today)?today:y;current=1;while(true){const d=new Date(cursor+"T12:00:00");d.setDate(d.getDate()-1);const prev=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(days.includes(prev)){current++;cursor=prev}else break}}return{current,longest}}
+const achievementDefs=[["🌱","FIRST W","Complete 1 task",()=>state.tasks.some(t=>t.done)],["🎯","GETTING STARTED","Complete 10 tasks",()=>state.tasks.filter(t=>t.done).length>=10],["🔒","LOCKED IN","Complete 25 tasks",()=>state.tasks.filter(t=>t.done).length>=25],["⚡","THE GRIND","Complete 50 tasks",()=>state.tasks.filter(t=>t.done).length>=50],["💯","MACHINE MODE","Complete 100 tasks",()=>state.tasks.filter(t=>t.done).length>=100],["🔥","NO DAYS OFF","Reach a 7-day streak",()=>streakData().longest>=7],["👑","CONSISTENCY","Reach a 14-day streak",()=>streakData().longest>=14],["🏆","UNSTOPPABLE","Reach a 30-day streak",()=>streakData().longest>=30],["✨","LEGENDARY","Trigger a legendary reward",()=>state.unlocked.includes("LEGENDARY")]];
+function checkAchievements(){let changed=false;achievementDefs.forEach(([icon,name,desc,fn])=>{if(fn()&&!state.unlocked.includes(name)){state.unlocked.push(name);changed=true;toast("Achievement unlocked: "+name)}});if(changed)save()}
+function render(){const total=state.tasks.length,done=state.tasks.filter(t=>t.done).length,left=total-done,pct=total?Math.round(done/total*100):0; $("progressCount").textContent=`${done} / ${total} COMPLETED`;$("topProgress").textContent=`${done} / ${total} DONE`;$("progressFill").style.width=pct+"%";$("progressPercent").textContent=pct+"% complete";$("remaining").textContent=left?left+" left to cook":"Nothing pending";$("totalStat").textContent=total;$("doneStat").textContent=done;$("leftStat").textContent=left;$("taskTotal").textContent=total+" TASKS";const st=streakData();$("streakNum").textContent=st.current;$("longestStreak").textContent=st.longest;
+const list=state.tasks.filter(t=>filter==="all"||(filter==="active"&&!t.done)||(filter==="completed"&&t.done));$("taskList").innerHTML=list.length?list.map(t=>`<div class="task ${t.done?"done":""}" data-id="${t.id}"><button class="check" aria-label="${t.done?"Uncomplete":"Complete"} task">${t.done?"✓":""}</button><div class="taskname">${escapeHTML(t.text)}</div><span class="tasktime">${new Date(t.created).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span><div class="taskactions"><button data-action="edit" aria-label="Edit task">✎</button><button data-action="delete" aria-label="Delete task">×</button></div></div>`).join(""):`<div class="empty"><strong>${filter==="completed"?"No wins logged yet.":filter==="active"?"You're all caught up.":"Nothing on the board yet."}</strong><span>${filter==="all"?"Add your first mission. Let's change that.":"Your next W is waiting."}</span></div>`;
+$("achievements").innerHTML=achievementDefs.map(([icon,name,desc])=>`<div class="achievement ${state.unlocked.includes(name)?"unlocked":""}" title="${desc}"><div class="aicon">${icon}</div><b>${name}</b><small>${state.unlocked.includes(name)?"UNLOCKED":"LOCKED"}</small></div>`).join("");}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function addTask(text){text=text.trim();if(!text)return;state.tasks.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),text,done:false,created:Date.now()});save();render();$("taskInput").value="";if(state.settings.sound)beep(520,.045)}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();addTask($("taskInput").value)});
+function randomFrom(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function pickPhrase(legendary){let pool=legendary?phrases.legendary:Object.entries(phrases).filter(([k])=>k!=="legendary").flatMap(([,v])=>v);let choices=pool.filter(p=>p!==state.lastPhrase);const phrase=randomFrom(choices.length?choices:pool);state.lastPhrase=phrase;save();return phrase}
+function showReward(legendary){const phrase=pickPhrase(legendary);$("rewardText").textContent=phrase;$("rewardTag").textContent=legendary?"✦ RARE DROP · LEGENDARY ✦":"TASK COMPLETED";$("rewardSub").textContent=legendary?"YOU JUST UNLOCKED A LEGENDARY MOMENT":"ANOTHER W IN THE BOOKS";$("reward").classList.toggle("legendary",legendary);$("reward").classList.add("show");if(legendary){state.unlocked.push("LEGENDARY");save();checkAchievements();beep(880,.13)}else beep(660,.07);particles();clearTimeout(rewardTimer);rewardTimer=setTimeout(hideReward,2400)}
+function hideReward(){$("reward").classList.remove("show")}
+$("reward").addEventListener("click",hideReward);
+function particles(){const root=$("particles");root.innerHTML="";for(let i=0;i<28;i++){const p=document.createElement("i");p.className="particle";p.style.left=(45+Math.random()*10)+"%";p.style.top=(42+Math.random()*16)+"%";p.style.setProperty("--x",(Math.random()-.5)*360+"px");p.style.setProperty("--y",(Math.random()-.5)*300+"px");root.appendChild(p)}setTimeout(()=>root.innerHTML="",1000)}
+function beep(freq,duration){if(!state.settings.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.start();o.stop(c.currentTime+duration);o.onended=()=>c.close()}catch(e){}}
+$("taskList").addEventListener("click",e=>{const row=e.target.closest(".task");if(!row)return;const task=state.tasks.find(t=>t.id===row.dataset.id);if(!task)return;const action=e.target.closest("[data-action]")?.dataset.action;if(action==="delete"){state.tasks=state.tasks.filter(t=>t.id!==task.id);save();render();return}if(action==="edit"){const next=prompt("Edit your mission:",task.text);if(next!==null&&next.trim()){task.text=next.trim();save();render()}return}if(e.target.closest(".check")){task.done=!task.done;if(task.done){state.history.push(todayKey());state.history=[...new Set(state.history)];const legendary=Math.random()<.03;save();render();showReward(legendary);checkAchievements()}else{save();render()}}});
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("settingsBtn").onclick=()=>$("settingsModal").classList.add("show");$("closeSettings").onclick=()=>$("settingsModal").classList.remove("show");$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))$("settingsModal").classList.remove("show")});
+$("soundToggle").checked=state.settings.sound;$("motionToggle").checked=state.settings.reduced;
+$("soundToggle").onchange=e=>{state.settings.sound=e.target.checked;save()};$("motionToggle").onchange=e=>{state.settings.reduced=e.target.checked;document.body.style.setProperty("--motion",e.target.checked?"0":"1");save();document.documentElement.style.scrollBehavior=e.target.checked?"auto":"smooth"};
+$("clearDone").onclick=()=>{if(confirm("Clear all completed tasks?")){state.tasks=state.tasks.filter(t=>!t.done);save();render();toast("Completed tasks cleared.")}};
+$("resetAll").onclick=()=>{if(confirm("Reset all tasks, streaks, and achievements? This cannot be undone.")){localStorage.removeItem("letsCook_v1");state={tasks:[],history:[],unlocked:[],settings:{sound:false,reduced:false},lastPhrase:""};$("soundToggle").checked=false;$("motionToggle").checked=false;render();toast("Fresh start. Let's cook.")}};
+if(state.settings.reduced)document.documentElement.style.scrollBehavior="auto";
+render();
+</script>
+</body>
+</html>
